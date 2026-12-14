@@ -109,17 +109,17 @@ npm start
 
 ---
 
-## Demo Login Credentials
+## Demo Accounts
 
-The database seeder automatically creates demo accounts across all roles (all use password **`Password@123`** and can also be filled with one click on `/login`):
+When running locally, the database seeder provisions sample demo accounts across all roles (**Student**, **Department Staff**, and **Administrator**). You can sign in using the **One-Click Demo Logins** on `/login` or register a new student account on `/register`.
 
-| Role | Name | Login Identifier | Password |
-| :--- | :--- | :--- | :--- |
-| **Student** | Aarav Sharma | `aarav.sharma@university.edu` or `STU2026001` | `Password@123` |
-| **Staff (Hostel)** | Rajesh Verma | `staff.hostel@university.edu` | `Password@123` |
-| **Staff (Finance)** | Meera Nair | `staff.finance@university.edu` | `Password@123` |
-| **Staff (Counselling)** | Dr. Kavita Rao | `staff.counselling@university.edu` | `Password@123` |
-| **Administrator** | System Administrator | `admin@university.edu` | `Password@123` |
+| Role | Name | Login Identifier |
+| :--- | :--- | :--- |
+| **Student** | Aarav Sharma | `aarav.sharma@university.edu` or `STU2026001` |
+| **Staff (Hostel)** | Rajesh Verma | `staff.hostel@university.edu` |
+| **Staff (Finance)** | Meera Nair | `staff.finance@university.edu` |
+| **Staff (Counselling)** | Dr. Kavita Rao | `staff.counselling@university.edu` |
+| **Administrator** | System Administrator | `admin@university.edu` |
 
 ---
 
