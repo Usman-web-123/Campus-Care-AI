@@ -26,10 +26,15 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+const allowedOrigins = env.clientUrl
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(
   cors({
-    origin: env.nodeEnv === 'production' ? env.clientUrl : true,
+    origin: env.nodeEnv === 'production' ? allowedOrigins : true,
     credentials: true
   })
 );
