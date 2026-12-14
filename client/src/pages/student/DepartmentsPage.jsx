@@ -108,7 +108,7 @@ export default function DepartmentsPage() {
                     type="button"
                     onClick={() =>
                       navigate('/student/assistant', {
-                        state: { initialPrompt: `I need help from ${dept.name} regarding...` }
+                        state: { prefillPrompt: `I need help from ${dept.name} regarding ` }
                       })
                     }
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy-900 border border-blue-200 text-xs font-semibold transition-colors"

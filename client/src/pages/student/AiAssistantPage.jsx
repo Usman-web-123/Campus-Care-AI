@@ -27,6 +27,7 @@ export default function AiAssistantPage() {
   const [error, setError] = useState('');
 
   const bottomRef = useRef(null);
+  const inputRef = useRef(null);
   const initialHandledRef = useRef(false);
 
   useEffect(() => {
@@ -46,9 +47,16 @@ export default function AiAssistantPage() {
 
   useEffect(() => {
     const initialPrompt = location.state?.initialPrompt;
-    if (initialPrompt && !initialHandledRef.current && !loadingHistory) {
-      initialHandledRef.current = true;
-      sendMessage(initialPrompt, location.state?.languageHint || languageHint);
+    const prefillPrompt = location.state?.prefillPrompt;
+    if (!initialHandledRef.current && !loadingHistory) {
+      if (initialPrompt) {
+        initialHandledRef.current = true;
+        sendMessage(initialPrompt, location.state?.languageHint || languageHint);
+      } else if (prefillPrompt) {
+        initialHandledRef.current = true;
+        setInput(prefillPrompt);
+        setTimeout(() => inputRef.current?.focus(), 50);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadingHistory]);
@@ -275,6 +283,7 @@ export default function AiAssistantPage() {
           className="p-4 bg-white border-t border-slate-200 flex items-end gap-3"
         >
           <textarea
+            ref={inputRef}
             rows={2}
             value={input}
             onChange={(e) => setInput(e.target.value)}
