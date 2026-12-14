@@ -6,6 +6,7 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
+    "build": "echo Backend ready",
     "start": "node src/server.js",
     "start:cluster": "node src/cluster.js"
   },

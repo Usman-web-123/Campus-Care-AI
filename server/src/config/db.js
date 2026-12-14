@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { env } from './env.js';
 
 let memoryServer = null;
@@ -32,6 +31,7 @@ export async function connectDatabase() {
     }
   }
 
+  const { MongoMemoryServer } = await import('mongodb-memory-server');
   memoryServer = await MongoMemoryServer.create({
     instance: { dbName: 'campuscare-ai' }
   });
