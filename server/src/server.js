@@ -31,10 +31,24 @@ const allowedOrigins = env.clientUrl
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginResourcePolicy: { policy: 'cross-origin' }
+  })
+);
 app.use(
   cors({
-    origin: env.nodeEnv === 'production' ? allowedOrigins : true,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const cleanOrigin = origin.replace(/\/+$/, '');
+      const isVercel = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(cleanOrigin);
+      const isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleanOrigin);
+      if (env.nodeEnv !== 'production' || allowedOrigins.includes(cleanOrigin) || isVercel || isLocal) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${cleanOrigin}`));
+    },
     credentials: true
   })
 );
